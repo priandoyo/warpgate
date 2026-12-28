@@ -1,0 +1,22 @@
+services:
+  warpgate:
+    image: ghcr.io/warp-tech/warpgate:latest
+    container_name: warpgate
+    ports:
+      - "8888:8888"
+      - "2222:2222"
+    volumes:
+      - ./data:/data
+    depends_on:
+      - linux-server
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+
+  linux-server:
+    build:
+      context: ./target
+    container_name: linux-server
+    expose:
+      - "22"
+    restart: unless-stopped
