@@ -1,0 +1,13 @@
+# Warpgate persistent data
+/data/
+/warpgate-data/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Editor files
+.vscode/
+.idea/
+.DS_Store
